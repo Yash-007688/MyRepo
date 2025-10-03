@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Song Downloader</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      form { display: grid; gap: 0.75rem; max-width: 640px; }
+      label { font-weight: bold; }
+      input, select { padding: 0.5rem; }
+      .flash { padding: 0.5rem 0; }
+      .success { color: green; }
+      .error { color: crimson; }
+    </style>
+  </head>
+  <body>
+    <h1>Song Downloader</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, msg in messages %}
+            <div class="{{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/download">
+      <div>
+        <label for="url">Direct URL (YouTube/SoundCloud/etc., optional)</label>
+        <input id="url" name="url" type="url" placeholder="https://..." />
+      </div>
+      <div>
+        <label for="query">Or Search Query (we will auto-resolve)</label>
+        <input id="query" name="query" type="text" placeholder="artist - song" />
+      </div>
+      <div>
+        <label for="out">Output Folder</label>
+        <input id="out" name="out" type="text" placeholder="C:\\Music" required />
+      </div>
+      <div>
+        <label for="format">Format</label>
+        <select id="format" name="format">
+          <option value="mp3" selected>MP3</option>
+          <option value="m4a">M4A</option>
+        </select>
+      </div>
+      <button type="submit">Download</button>
+    </form>
+
+    <p style="margin-top:1rem; font-size: 0.9rem; color:#666;">
+      Tip: You can also use the CLI: <code>python song.py "artist - track" --out "C:\\Music"</code>
+    </p>
+  </body>
+</html>
